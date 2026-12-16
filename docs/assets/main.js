@@ -1,0 +1,129 @@
+(() => {
+  const root = document.documentElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero entrance: once, on load */
+  const start = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+  setTimeout(() => root.classList.add('ready'), 1800);
+
+  /* Mobile menu */
+  const btn = document.querySelector('.menu-btn');
+  const nav = document.getElementById('nav');
+  if (btn && nav) {
+    const set = (open) => {
+      document.body.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+    };
+    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
+    window.matchMedia('(min-width: 961px)').addEventListener('change', () => set(false));
+  }
+
+  /* Dealt moment A: sticky photo that changes with each step */
+  document.querySelectorAll('[data-steps]').forEach((wrap) => {
+    const items = [...wrap.querySelectorAll('.steps__list li')];
+    const imgs = [...wrap.querySelectorAll('.steps__media img')];
+    const count = wrap.querySelector('.steps__count');
+    const activate = (i) => {
+      items.forEach((el, k) => el.classList.toggle('is-on', k === i));
+      imgs.forEach((el, k) => el.classList.toggle('is-on', k === i));
+      if (count) count.textContent = `${String(i + 1).padStart(2, '0')} / ${String(items.length).padStart(2, '0')}`;
+    };
+    activate(0);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) activate(items.indexOf(en.target)); });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    items.forEach((el) => io.observe(el));
+  });
+
+  /* Dealt moment B: statement whose words light up as you read */
+  document.querySelectorAll('[data-light]').forEach((p) => {
+    if (reduce) return;
+    const words = p.textContent.trim().split(/\s+/);
+    p.innerHTML = words.map((w) => `<span class="w">${w}</span>`).join(' ');
+    const spans = [...p.querySelectorAll('.w')];
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = p.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
+      const lit = Math.round(progress * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('on', i < lit));
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  });
+
+  /* Dealt moment C: work-type index swaps the photo in place */
+  document.querySelectorAll('[data-worktypes]').forEach((wrap) => {
+    const buttons = [...wrap.querySelectorAll('button[data-i]')];
+    const imgs = [...wrap.querySelectorAll('.worktypes__stage img')];
+    const show = (i) => {
+      buttons.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+      imgs.forEach((im, k) => im.classList.toggle('is-on', k === i));
+    };
+    buttons.forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('mouseenter', () => { if (window.matchMedia('(hover: hover)').matches) show(i); });
+      b.addEventListener('focus', () => show(i));
+    });
+  });
+
+  /* Quote form: composes the request for WhatsApp or e-mail */
+  const form = document.getElementById('quote');
+  if (form) {
+    const status = form.querySelector('.form__status');
+    const fields = ['nombre', 'empresa', 'correo', 'telefono', 'servicio', 'mensaje'];
+    const validate = () => {
+      let ok = true;
+      form.querySelectorAll('[required]').forEach((el) => {
+        const bad = el.type === 'checkbox' ? !el.checked : !el.value.trim() || (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value));
+        el.setAttribute('aria-invalid', String(bad));
+        if (bad && ok) { el.focus(); ok = false; }
+      });
+      return ok;
+    };
+    form.querySelectorAll('input, select, textarea').forEach((el) => el.addEventListener('input', () => {
+      if (el.getAttribute('aria-invalid') === 'true') el.setAttribute('aria-invalid', 'false');
+    }));
+    const compose = () => {
+      const v = Object.fromEntries(fields.map((f) => [f, (form.elements[f]?.value || '').trim()]));
+      return [
+        'Solicitud de cotización — SSG Roher, C.A.',
+        '',
+        `Nombre: ${v.nombre}`,
+        v.empresa ? `Empresa: ${v.empresa}` : null,
+        `Correo: ${v.correo}`,
+        `Teléfono: ${v.telefono}`,
+        v.servicio ? `Servicio de interés: ${v.servicio}` : null,
+        '',
+        v.mensaje,
+      ].filter((x) => x !== null).join('\n');
+    };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const via = e.submitter?.value || 'whatsapp';
+      status.classList.remove('is-error');
+      if (!validate()) {
+        status.textContent = 'Revise los campos marcados: faltan datos obligatorios.';
+        status.classList.add('is-error');
+        return;
+      }
+      const text = compose();
+      if (via === 'correo') {
+        const subject = `Solicitud de cotización — ${form.elements.empresa.value.trim() || form.elements.nombre.value.trim()}`;
+        window.location.href = `mailto:direccion@ssgroher.com?cc=ssgroher@gmail.com&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+        status.textContent = 'Abrimos su programa de correo con la solicitud lista. Solo falta presionar Enviar.';
+      } else {
+        window.open(`https://wa.me/584166819181?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        status.textContent = 'Abrimos WhatsApp con su solicitud lista. Solo falta presionar Enviar.';
+      }
+    });
+  }
+})();
