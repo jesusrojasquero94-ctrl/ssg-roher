@@ -164,7 +164,6 @@ ${body}
       <li><address>${C.fiscal}</address></li>
     </ul></div>
   </div>
-  <div class="wrap footer__mark" aria-hidden="true">SSG ROHER</div>
   <div class="wrap footer__bottom">
     <span>© ${new Date().getFullYear()} ${C.legal} · RIF ${C.rif}</span>
     <span><a href="/privacidad/">Privacidad y Aviso Legal</a> · <a href="/terminos/">Términos</a></span>
@@ -181,7 +180,6 @@ ${body}
 function pageHero({ image, alt, lines, lead, actions = true, primary = ['/contacto/', 'Solicitar cotización'], crumb = '' }) {
   return `<section class="hero page-hero">
   <div class="hero__media">${img(image, alt, { priority: true })}</div>
-  <div class="hazard" aria-hidden="true"></div>
   <div class="wrap hero__inner">
     ${crumb ? `<nav class="crumbs" aria-label="Ruta" data-rise style="--d:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">${crumb}</span></nav>` : ''}
     <h1 class="display">${h1Lines(lines)}</h1>
@@ -193,7 +191,6 @@ function pageHero({ image, alt, lines, lead, actions = true, primary = ['/contac
 
 function cta({ title = 'Hablemos de su operación', lead = 'Cuéntenos qué necesita y nuestro equipo le responderá con una propuesta técnica a la medida.', image = 'cta-band' } = {}) {
   return `<section class="cta">
-  <div class="hazard" aria-hidden="true"></div>
   <div class="cta__media">${img(image, '', { sizes: '100vw' })}</div>
   <div class="wrap">
     <div><h2 class="h2">${title}</h2><p class="lead">${lead}</p>
@@ -218,10 +215,7 @@ function steps({ items, navy = false, title, lead }) {
 
 const statement = (text, by = '', paper = false, photo = '') => `<section class="${paper ? 'section--white statement statement--paper' : 'section--navy statement'}${photo ? ' statement--photo' : ''}">${photo ? `<div class="statement__bg" aria-hidden="true">${img(photo, '', { sizes: '100vw' })}</div>` : ''}<div class="wrap"><p data-light>${text}</p>${by ? `<p class="by">${by}</p>` : ''}</div></section>`;
 
-const marquee = () => {
-  const items = CLIENTS.map((c) => `<li>${c}</li>`).join('');
-  return `<section class="marquee" aria-label="Clientes"><div class="wrap marquee__head"><p>Trabajos ejecutados para los principales actores del sector energético</p><button class="marquee__toggle" type="button" aria-pressed="false">Pausar</button></div><div class="marquee__track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></section>`;
-};
+const marquee = () => `<section class="clients" aria-label="Clientes"><div class="wrap"><p>Trabajos ejecutados para</p><ul>${CLIENTS.map((c) => `<li>${c}</li>`).join('')}</ul></div></section>`;
 const statsBand = (items) => `<section class="stats" aria-label="Cifras"><div class="wrap stats__grid">${items.map(([n, pre, suf, txt, shown]) => `<div><strong data-count="${n}"${pre ? ` data-prefix="${pre}"` : ''}${suf ? ` data-suffix="${suf}"` : ''}>${shown}</strong><span>${txt}</span></div>`).join('')}</div></section>`;
 const clientsBand = () => `<section class="clients" aria-label="Clientes"><div class="wrap"><p>Trabajos ejecutados para los principales actores del sector energético</p><ul>${CLIENTS.map((c) => `<li>${c}</li>`).join('')}</ul></div></section>`;
 
@@ -277,15 +271,8 @@ function pages() {
         <p class="lead" data-rise style="--d:1">Protegemos la disponibilidad de sus activos con ejecución técnica, cumplimiento riguroso y capacidad de respuesta 24/7 en campo.</p>
         <div class="hero__actions" data-rise style="--d:2"><a class="btn" href="/contacto/">Solicitar cotización ${ic.arrow}</a><a class="btn btn--ghost" href="/servicios/">Ver servicios</a></div>
       </div>
-      <aside class="sos" data-rise style="--d:3" aria-label="Atención de emergencias">
-        <p class="sos__label"><span class="sos__dot" aria-hidden="true"></span>Respuesta en campo 24/7</p>
-        <p class="sos__title">¿Una falla o emergencia en su instalación?</p>
-        <a class="sos__phone" href="tel:${C.phone1}">${ic.phone}<span>${C.phone1Label}</span></a>
-        <a class="btn btn--wa" href="${C.wa}" target="_blank" rel="noopener">${ic.wa} Escribir por WhatsApp</a>
-      </aside>
     </div>
   </div>
-  <div class="hazard" aria-hidden="true"></div>
 </section>
 ${marquee()}
 <section class="stats" aria-label="SSG Roher en cifras">
@@ -296,29 +283,7 @@ ${marquee()}
     <div><strong data-count="4">4</strong><span>líneas de negocio integradas, de la ingeniería al campo</span></div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap">
-    <div class="section-head"><h2 class="h2">Su operación no puede detenerse</h2><p class="lead">Respondemos a los desafíos de infraestructura crítica con planificación, precisión técnica y equipos preparados para actuar cuando cada hora de producción cuenta.</p></div>
-    <div class="pillars">
-      <article class="pillar"><div class="pillar__img">${img('proyecto-12', 'Trabajo de reemplazo de tuberías', { sizes: '(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 25vw' })}</div><h3 class="h3">Calidad garantizada</h3><p>Cada intervención se ejecuta bajo normativa internacional y controles de calidad estrictos.</p></article>
-      <article class="pillar"><div class="pillar__img">${img('proyecto-13', 'Personal ejecutando una prueba hidrostática', { sizes: '(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 25vw' })}</div><h3 class="h3">Personal calificado</h3><p>Equipo élite altamente capacitado que acompaña cada proyecto de principio a fin.</p></article>
-      <article class="pillar"><div class="pillar__img">${img('proyecto-14', 'Personal realizando mantenimiento de transformadores', { sizes: '(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 25vw' })}</div><h3 class="h3">Respuesta 24/7</h3><p>Optimizamos el rendimiento de sus activos reduciendo al mínimo los tiempos de parada.</p></article>
-      <article class="pillar"><div class="pillar__img">${img('proyecto-15', 'Cuadrilla atendiendo una reparación de fuga en campo', { sizes: '(max-width: 560px) 100vw, (max-width: 1024px) 50vw, 25vw' })}</div><h3 class="h3">Seguridad operacional</h3><p>Resultados técnicos superiores respaldados por más de una década de trayectoria.</p></article>
-    </div>
-  </div>
-</section>
-<section class="section section--navy risks-sec">
-  <div class="wrap">
-    <div class="section-head section-head--center"><h2 class="h2">Riesgos que evitamos en su operación</h2><p class="lead">Cada hora de parada cuesta producción. Atacamos el problema antes de que detenga sus activos.</p></div>
-    <div class="risks">
-      <article class="risk"><span class="risk__ic">${ic.clock}</span><h3>Paradas no planificadas</h3><p>Paradas de planta programadas y preventivas para reducir al mínimo los tiempos de inactividad.</p></article>
-      <article class="risk"><span class="risk__ic">${ic.drop}</span><h3>Fugas y fallas en líneas</h3><p>Atención de fallas y explosiones en poliductos y gasoductos, con respuesta 24/7 en campo.</p></article>
-      <article class="risk"><span class="risk__ic">${ic.gear}</span><h3>Equipos fuera de servicio</h3><p>Mantenimiento de equipos rotativos, estáticos e instrumentación para sostener la disponibilidad.</p></article>
-      <article class="risk"><span class="risk__ic">${ic.warn}</span><h3>Riesgos HSE en campo</h3><p>Identificación de peligros y análisis de riesgo antes de cada tarea, con permisos de trabajo vigentes.</p></article>
-    </div>
-  </div>
-</section>
-<section class="section section--navy">
+<section class="section section--white">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Cuatro líneas de servicio para activos críticos</h2><p class="lead">Cubrimos el ciclo completo de sus activos: desde la ingeniería hasta la ejecución en campo y el suministro de materiales.</p></div>
     <div class="svc-cards">
@@ -341,32 +306,6 @@ ${steps({
     { t: 'Entrega y soporte', d: 'Pruebas, informe técnico y acompañamiento posterior para asegurar la continuidad operativa.', img: 'proyecto-13', alt: 'Prueba hidrostática' },
   ],
 })}
-<section class="section">
-  <div class="wrap">${catalogBlock('Suministros para su próximo proyecto')}</div>
-</section>
-<section class="seq" data-seq aria-label="Principios de SSG Roher">
-  <div class="seq__stage">
-    <p class="seq__line">Su operación no puede detenerse.</p>
-    <p class="seq__line">Ninguna tarea es tan urgente como para hacerla de forma insegura.</p>
-    <p class="seq__line">Más de una década forjando el futuro energético de Venezuela.</p>
-    <div class="seq__bar" aria-hidden="true"><span></span></div>
-  </div>
-</section>
-<section class="section section--white">
-  <div class="wrap hse">
-    <div class="hse__img reveal">${img('about', 'Cuadrilla instalando tubería en campo', { sizes: '(max-width: 860px) 100vw, 50vw' })}</div>
-    <div>
-      <h2 class="h2">Seguridad, calidad y continuidad en cada frente de trabajo</h2>
-      <ul class="ticks">
-        <li>${ic.check}<div><strong>Cultura de prevención</strong>La identificación temprana de riesgos es el pilar de nuestra gestión.</div></li>
-        <li>${ic.check}<div><strong>Excelencia técnica</strong>Servicios bajo los más altos estándares de precisión y normativa internacional.</div></li>
-        <li>${ic.check}<div><strong>Sostenibilidad ambiental</strong>Manejo responsable de recursos y desechos para mitigar el impacto ecológico.</div></li>
-        <li>${ic.check}<div><strong>Continuidad operativa</strong>Compromiso total con reducir los tiempos de parada de nuestros clientes.</div></li>
-      </ul>
-      <div style="margin-top:32px"><a class="link" href="/politica-hse-calidad/">Leer la política HSE y de calidad ${ic.arrow}</a></div>
-    </div>
-  </div>
-</section>
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Trabajos que respaldan nuestra capacidad</h2><p class="lead">Experiencia real en infraestructura, mantenimiento y respuesta crítica para actores líderes del sector energético.</p></div>
@@ -407,7 +346,7 @@ ${cta({ title: 'Una respuesta técnica comienza aquí' })}`,
     <article><h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2rem)">Visión</h2><p>Consolidarnos como el aliado más confiable en mantenimiento de infraestructura crítica, garantizando la máxima disponibilidad operativa mediante soluciones técnicas de alta precisión. Buscamos transformar la gestión de activos en los sectores de petróleo y gas a través de la excelencia en la ejecución.</p></article>
   </div>
 </section>
-${statement('Por más de una década forjando el futuro energético de Venezuela.', 'SSG Roher, C.A.', false, 'hero')}
+${statement('Por más de una década forjando el futuro energético de Venezuela.', 'SSG Roher, C.A.')}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Los valores que nos definen</h2><p class="lead">Seis principios que guían cada intervención, desde la planificación hasta la entrega en campo.</p></div>
@@ -433,7 +372,6 @@ ${statement('Por más de una década forjando el futuro energético de Venezuela
     </div>
   </div>
 </section>
-${marquee()}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Políticas corporativas</h2><p class="lead">Las políticas que rigen nuestra conducta, nuestra gestión de seguridad, salud, ambiente y calidad, y nuestro compromiso con las personas y las comunidades.</p></div>
@@ -481,14 +419,12 @@ ${lob(3, 'campo', 'proyecto-15', 'Cuadrilla atendiendo una reparación de fuga e
   ['Mantenimiento industrial', 'Ejecución de paradas de planta programadas y preventivas.'],
   ['Ensayos no destructivos', 'Suministro y pruebas de tintes, líquidos penetrantes, phase array y partículas magnéticas.'],
   ['Electricidad', 'Tendidos de alta y baja tensión, transformadores, interruptores, variadores de frecuencia y power house.'],
-], 'navy')}
+], 'paper')}
 ${lob(4, 'mantenimiento', 'proyecto-17', 'Mantenimiento de enfriadores', 'Mantenimiento industrial', 'Mantenimiento integral de activos para maximizar la disponibilidad operativa.', [
   ['Equipos rotativos', 'Turbinas, motores eléctricos, bombas centrífugas y reciprocantes, compresores.'],
   ['Equipos estáticos', 'Tanques, válvulas, actuadores, intercambiadores de calor, torres de procesos, separadores, serpentines.'],
   ['Instrumentación', 'Calibración de instrumentos, diagnóstico de PLCs, pruebas de lazos, revisión de válvulas y actuadores.'],
 ], 'white')}
-${marquee()}
-${statement('Proyectos críticos ejecutados con éxito para PDVSA Gas, PDVSA Petrolero, Petrolera Sinovensa, Petromiranda y la Refinería Puerto la Cruz.', '<a class="link" href="/proyectos/" style="color:#fff">Ver proyectos ' + ic.arrow + '</a>', false, 'proyecto-11')}
 ${cta({ image: 'hero' })}`,
   });
 
