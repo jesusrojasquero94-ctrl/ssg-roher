@@ -7,6 +7,48 @@
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
   setTimeout(() => root.classList.add('ready'), 1800);
 
+  /* Home masthead turns solid after the hero starts scrolling */
+  const header = document.querySelector('.is-home .header');
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('is-solid', window.scrollY > 40);
+      document.body.classList.toggle('past-hero', window.scrollY > window.innerHeight * 0.7);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* Count-up for the figures band (final values are already in the HTML) */
+  const counters = [...document.querySelectorAll('[data-count]')];
+  if (counters.length && !reduce) {
+    const run = (el) => {
+      const end = +el.dataset.count; const pre = el.dataset.prefix || ''; const suf = el.dataset.suffix || '';
+      const t0 = performance.now(); const dur = 1400;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur); const e = 1 - Math.pow(1 - k, 4);
+        el.textContent = pre + Math.round(end * e) + suf;
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const cio = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { run(en.target); cio.unobserve(en.target); }
+    }), { threshold: .6 });
+    counters.forEach((el) => cio.observe(el));
+  }
+
+  /* Large photographs reveal once as they enter the view */
+  const reveals = document.querySelectorAll('.reveal');
+  if (reveals.length) {
+    if (reduce || !('IntersectionObserver' in window)) reveals.forEach((el) => el.classList.add('is-in'));
+    else {
+      const rio = new IntersectionObserver((entries) => entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); rio.unobserve(en.target); }
+      }), { rootMargin: '0px 0px -12% 0px' });
+      reveals.forEach((el) => rio.observe(el));
+    }
+  }
+
   /* Mobile menu */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');
