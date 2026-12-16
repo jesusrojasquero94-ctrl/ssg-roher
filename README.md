@@ -1,6 +1,6 @@
 # SSG Roher, C.A. — sitio web
 
-Sitio corporativo de SSG Roher, C.A. publicado en **https://roher.qiuagency.com**.
+Sitio corporativo de SSG Roher, C.A. publicado en **https://roher.qiuagency.com**. Versión 2 publicada en diciembre de 2026.
 
 - Hosting: GitHub Pages, desde la carpeta `docs/` de la rama `main`.
 - Dominio: registro CNAME `roher` en el DNS de qiuagency.com (GoDaddy) → `jesusrojasquero94-ctrl.github.io`.
