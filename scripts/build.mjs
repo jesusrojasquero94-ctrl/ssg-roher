@@ -30,24 +30,25 @@ async function processImages() {
     }
     const buf = await base.toBuffer();
     const { width, height } = await sharp(buf).metadata();
+    const hash = (await import('node:crypto')).createHash('sha1').update(buf).digest('hex').slice(0, 7);
     const widths = WIDTHS.filter((w) => w < width);
     if (!widths.length || width <= 2200) widths.push(width);
     const uniq = [...new Set(widths)].sort((a, b) => a - b);
     for (const w of uniq) {
       await sharp(buf).resize({ width: w, withoutEnlargement: true })
         .webp({ quality: name.includes('logo') ? 88 : 74, effort: 5 })
-        .toFile(path.join(OUT, `assets/img/${name}-${w}.webp`));
+        .toFile(path.join(OUT, `assets/img/${name}-${hash}-${w}.webp`));
     }
-    imgMeta[name] = { width, height, widths: uniq };
+    imgMeta[name] = { width, height, widths: uniq, hash };
   }
 }
 
 function img(name, alt, { sizes = '100vw', eager = false, priority = false, cls = '' } = {}) {
   const m = imgMeta[name];
   if (!m) throw new Error(`Missing image ${name}`);
-  const srcset = m.widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(', ');
+  const srcset = m.widths.map((w) => `/assets/img/${name}-${m.hash}-${w}.webp ${w}w`).join(', ');
   const fallback = m.widths.find((w) => w >= 1200) || m.widths[m.widths.length - 1];
-  return `<img src="/assets/img/${name}-${fallback}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${priority ? 'fetchpriority="high"' : eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async">`;
+  return `<img src="/assets/img/${name}-${m.hash}-${fallback}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${priority ? 'fetchpriority="high"' : eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async">`;
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -109,7 +110,7 @@ function layout({ url, title, description, body, ogImage = 'og-image' }) {
   const navHtml = NAV.map(([href, label]) => `<a href="${href}"${href === url ? ' aria-current="page"' : ''}>${label}</a>`).join('');
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: C.name, legalName: C.legal,
-    url: SITE, logo: `${SITE}/assets/img/roher-logo-transparent-${imgMeta['roher-logo-transparent'].widths.at(-1)}.webp`,
+    url: SITE, logo: `${SITE}/assets/img/roher-logo-transparent-${imgMeta['roher-logo-transparent'].hash}-${imgMeta['roher-logo-transparent'].widths.at(-1)}.webp`,
     email: [C.email, C.email2], telephone: [C.phone1, C.phone2],
     address: { '@type': 'PostalAddress', streetAddress: 'Av. José Antonio Anzoátegui, CC Anaco Center', addressLocality: 'Anaco', addressRegion: 'Anzoátegui', addressCountry: 'VE' },
     areaServed: 'VE',
