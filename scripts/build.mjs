@@ -91,7 +91,7 @@ const CLIENTS = ['PDVSA Gas', 'PDVSA Petrolero', 'Petrolera Sinovensa', 'Petromi
 
 const NAV = [
   ['/', 'Inicio'], ['/nosotros/', 'Nosotros'], ['/servicios/', 'Servicios'],
-  ['/procura/', 'Procura'], ['/proyectos/', 'Proyectos'], ['/contacto/', 'Contacto'],
+  ['/procura/', 'Procura'], ['/procura/#catalogo', 'Catálogo'], ['/proyectos/', 'Proyectos'], ['/contacto/', 'Contacto'],
 ];
 const LEGAL = [
   ['/politica-hse-calidad/', 'Política HSE y Calidad'], ['/etica-y-cumplimiento/', 'Ética y cumplimiento'],
@@ -306,6 +306,9 @@ ${marquee()}
     </div>
   </div>
 </section>
+<section class="section" id="catalogo">
+  <div class="wrap">${catalogBlock('Catálogo de productos 2026')}</div>
+</section>
 ${steps({
   title: 'Cómo trabajamos en cada intervención',
   lead: 'Un método de cuatro etapas que llevamos a campo en cada servicio, del diagnóstico a la entrega del informe técnico.',
@@ -444,7 +447,7 @@ ${cta({ image: 'hero' })}`,
     title: 'Procura y Suministro de Materiales — SSG Roher, C.A.',
     description: 'Procura y suministro de materiales, repuestos y equipos especializados para operaciones de petróleo y gas: tubulares y accesorios, válvulas y actuadores, repuestos de equipos, materiales eléctricos, consumibles de END y logística de entrega en sitio.',
     body: `${pageHero({ crumb: 'Procura', image: 'proyecto-lineas', alt: 'Técnico ejecutando conexión de líneas de producción', lines: ['Procura y suministro', 'de materiales'], lead: 'Coordinamos la adquisición, verificación y entrega de materiales, repuestos y equipos especializados que su operación requiere, con seguimiento técnico desde el requerimiento hasta la entrega en sitio.' })}
-<section class="section section--white"><div class="wrap">${catalogBlock()}</div></section>
+<section class="section section--white" id="catalogo"><div class="wrap">${catalogBlock()}</div></section>
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Familias de suministro</h2><p class="lead">Abastecemos las partidas que sostienen el mantenimiento y la construcción de infraestructura crítica, trabajando sobre la especificación técnica que usted defina.</p></div>

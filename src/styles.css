@@ -1107,3 +1107,4 @@ body { background: var(--white); }
 .cta__call a { color: var(--navy-900); background-image: linear-gradient(var(--yellow), var(--yellow)); }
 @media (max-width: 860px) { .cta__call { border-top-color: var(--line); } }
 .lob__n { color: var(--navy-900); }
+#catalogo { scroll-margin-top: calc(var(--header-h) + 8px); }
