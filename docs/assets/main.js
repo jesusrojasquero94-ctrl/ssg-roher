@@ -49,6 +49,23 @@
     }
   }
 
+  /* Home hero: field video from real project photos (not for reduced motion or data saver) */
+  const video = document.querySelector('.hero__video');
+  if (video) {
+    const saveData = navigator.connection && navigator.connection.saveData;
+    const btn = document.querySelector('.hero__pause');
+    if (!reduce && !saveData) {
+      video.src = video.dataset.src;
+      video.addEventListener('playing', () => { video.classList.add('is-playing'); btn.hidden = false; }, { once: true });
+      video.play().catch(() => {});
+      btn.addEventListener('click', () => {
+        const paused = btn.getAttribute('aria-pressed') === 'true';
+        if (paused) { video.play(); btn.setAttribute('aria-pressed', 'false'); btn.querySelector('.hero__pause-txt').textContent = 'Pausar video'; }
+        else { video.pause(); btn.setAttribute('aria-pressed', 'true'); btn.querySelector('.hero__pause-txt').textContent = 'Reproducir video'; }
+      });
+    }
+  }
+
   /* Mobile menu */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');

@@ -260,7 +260,11 @@ function pages() {
     description: 'Soluciones industriales y mantenimiento crítico en hidrocarburos. Disponibilidad operativa y respuesta 24/7 en campo. Solicite su cotización.',
     body: `
 <section class="hero hero--home">
-  <div class="hero__media">${img('hero', 'Personal técnico trabajando sobre un gasoducto en campo', { eager: true })}</div>
+  <div class="hero__media">
+    ${img('hero', 'Personal técnico trabajando sobre un gasoducto en campo', { eager: true, cls: 'hero__poster' })}
+    <video class="hero__video" muted loop playsinline preload="none" poster="/assets/roher-campo.jpg" aria-hidden="true" data-src="/assets/roher-campo.mp4"></video>
+  </div>
+  <button class="hero__pause" type="button" aria-pressed="false" hidden><span class="hero__pause-ic" aria-hidden="true"></span><span class="hero__pause-txt">Pausar video</span></button>
   <div class="wrap hero__inner">
     <p class="hero__place" data-rise style="--d:0">${ic.pin} Anaco · Lechería — Anzoátegui, Venezuela</p>
     <h1 class="display display--xl">${h1Lines(['Servicios industriales y', 'mantenimiento <em>crítico</em>', 'para petróleo y gas'])}</h1>
@@ -735,7 +739,7 @@ const BUILD = Date.now().toString(36);
 
 async function main() {
   // Clean generated output but keep the catalog PDF, which lives only in docs/assets.
-  const KEEP = new Set(['assets/catalogo-ssg-roher-2026.pdf']);
+  const KEEP = new Set(['assets/catalogo-ssg-roher-2026.pdf', 'assets/roher-campo.mp4', 'assets/roher-campo.jpg']);
   async function clean(dir, rel = '') {
     let entries = [];
     try { entries = await fs.readdir(dir, { withFileTypes: true }); } catch { return; }
