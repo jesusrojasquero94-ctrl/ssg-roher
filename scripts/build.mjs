@@ -19,13 +19,22 @@ async function processImages() {
   const files = (await fs.readdir(SRC)).filter((f) => /\.(webp|png|jpe?g)$/i.test(f));
   for (const f of files) {
     const name = f.replace(/\.[^.]+$/, '');
-    const input = sharp(path.join(SRC, f));
-    const { width, height } = await input.metadata();
+    // Field photos carry a corner logo and caption strips: trim the top and bottom bands.
+    let base = sharp(path.join(SRC, f));
+    if (name.startsWith('proyecto-')) {
+      const m0 = await base.metadata();
+      // logo sits in the top band, caption strips in the bottom band
+      const left = Math.round(m0.width * 0.04), top = Math.round(m0.height * 0.17);
+      const width = m0.width - 2 * left, height = m0.height - top - Math.round(m0.height * 0.15);
+      base = sharp(await base.extract({ left, top, width, height }).toBuffer());
+    }
+    const buf = await base.toBuffer();
+    const { width, height } = await sharp(buf).metadata();
     const widths = WIDTHS.filter((w) => w < width);
     if (!widths.length || width <= 2200) widths.push(width);
     const uniq = [...new Set(widths)].sort((a, b) => a - b);
     for (const w of uniq) {
-      await sharp(path.join(SRC, f)).resize({ width: w, withoutEnlargement: true })
+      await sharp(buf).resize({ width: w, withoutEnlargement: true })
         .webp({ quality: name.includes('logo') ? 88 : 74, effort: 5 })
         .toFile(path.join(OUT, `assets/img/${name}-${w}.webp`));
     }
@@ -194,7 +203,7 @@ function cta({ title = 'Hablemos de su operación', lead = 'Cuéntenos qué nece
   <div class="cta__media">${img(image, '', { sizes: '100vw' })}</div>
   <div class="wrap">
     <div><h2 class="h2">${title}</h2><p class="lead">${lead}</p>
-      <div class="cta__actions"><a class="btn" href="/contacto/">Solicitar cotización ${ic.arrow}</a><a class="btn btn--ghost" href="${C.wa}" target="_blank" rel="noopener">${ic.wa} WhatsApp</a></div>
+      <div class="cta__actions"><a class="btn" href="/contacto/">Solicitar cotización ${ic.arrow}</a><a class="btn btn--line" href="${C.wa}" target="_blank" rel="noopener">${ic.wa} WhatsApp</a></div>
     </div>
     <div class="cta__call"><p>Atención directa 24/7</p><a href="tel:${C.phone1}">${C.phone1Label}</a><a href="tel:${C.phone2}">${C.phone2Label}</a></div>
   </div>
@@ -213,7 +222,7 @@ function steps({ items, navy = false, title, lead }) {
 </section>`;
 }
 
-const statement = (text, by = '', paper = false, photo = '') => `<section class="${paper ? 'section--white statement statement--paper' : 'section--navy statement'}${photo ? ' statement--photo' : ''}">${photo ? `<div class="statement__bg" aria-hidden="true">${img(photo, '', { sizes: '100vw' })}</div>` : ''}<div class="wrap"><p data-light>${text}</p>${by ? `<p class="by">${by}</p>` : ''}</div></section>`;
+const statement = (text, by = '', paper = false, photo = '') => `<section class="${paper ? 'section--white statement statement--paper' : 'section--navy statement'}${photo ? ' statement--photo' : ''}">${photo ? `<div class="statement__bg" aria-hidden="true">${img(photo, '', { sizes: '100vw' })}</div>` : ''}<div class="wrap"><p data-quote>${text}</p>${by ? `<p class="by">${by}</p>` : ''}</div></section>`;
 
 const marquee = () => `<section class="clients" aria-label="Clientes"><div class="wrap"><p>Trabajos ejecutados para</p><ul>${CLIENTS.map((c) => `<li>${c}</li>`).join('')}</ul></div></section>`;
 const statsBand = (items) => `<section class="stats" aria-label="Cifras"><div class="wrap stats__grid">${items.map(([n, pre, suf, txt, shown]) => `<div><strong data-count="${n}"${pre ? ` data-prefix="${pre}"` : ''}${suf ? ` data-suffix="${suf}"` : ''}>${shown}</strong><span>${txt}</span></div>`).join('')}</div></section>`;

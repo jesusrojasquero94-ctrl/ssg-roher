@@ -329,7 +329,7 @@ body.menu-open { overflow: hidden; }
 
 /* word light statement (dealt moment) */
 .statement { padding-block: clamp(110px, 16vw, 220px); }
-.statement p[data-light] {
+.statement p[data-quote] {
   font-size: clamp(1.9rem, 4.2vw, 4.2rem); line-height: 1.08; letter-spacing: -.026em; font-weight: 780; font-stretch: 110%;
   max-width: 22ch; text-wrap: balance;
 }
@@ -1081,7 +1081,7 @@ body { background: var(--white); }
 
 /* statement: plain navy */
 .statement { padding-block: clamp(100px, 13vw, 180px); }
-.statement p[data-light] { font-size: clamp(1.9rem, 3.6vw, 3.4rem); font-weight: 720; letter-spacing: -.028em; }
+.statement p[data-quote] { font-size: clamp(1.9rem, 3.6vw, 3.4rem); font-weight: 720; letter-spacing: -.028em; }
 .statement--photo::after { display: none; }
 
 /* buttons: gold primary with navy text */
@@ -1095,3 +1095,15 @@ body { background: var(--white); }
   .btn--ghost:hover { --bd: var(--white); --bg: rgba(255,255,255,.08); }
   .btn--line:hover { --bg: var(--navy-900); --fg: var(--white); }
 }
+
+/* v6.1 — calmer rhythm */
+.steps__list li { min-height: 30svh; }
+.steps__list li:last-child { min-height: 24svh; }
+.cta { background: var(--paper); color: var(--ink); }
+.cta::before, .cta__media { display: none; }
+.cta .lead { color: var(--ink-2); }
+.cta__call { border-left-color: var(--line); }
+.cta__call p { color: var(--amber-text); }
+.cta__call a { color: var(--navy-900); background-image: linear-gradient(var(--yellow), var(--yellow)); }
+@media (max-width: 860px) { .cta__call { border-top-color: var(--line); } }
+.lob__n { color: var(--navy-900); }
