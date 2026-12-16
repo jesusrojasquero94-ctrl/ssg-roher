@@ -51,6 +51,12 @@ const ic = {
   pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.1V12a10 10 0 1 1-5.9-9.1"/><path d="M22 4 12 14l-3-3"/></svg>',
   file: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M12 18v-6M9 15l3 3 3-3"/></svg>',
+  pipe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9h20M2 15h20M6 6v12M18 6v12"/></svg>',
+  valve: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="3"/><path d="M12 8v6M3 14l6 3-6 3zM21 14l-6 3 6 3zM9 17h6"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>',
+  bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+  flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg>',
+  truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
   wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${siWhatsapp.path}"/></svg>`,
 };
 
@@ -157,7 +163,8 @@ ${body}
   <div class="wrap footer__mark" aria-hidden="true">SSG ROHER</div>
   <div class="wrap footer__bottom">
     <span>© ${new Date().getFullYear()} ${C.legal} · RIF ${C.rif}</span>
-    <span>Sitio desarrollado por <a href="https://qiuagency.com">Qiu Agency</a></span>
+    <span><a href="/privacidad/">Privacidad y Aviso Legal</a> · <a href="/terminos/">Términos</a></span>
+    <span>Sitio desarrollado por <a href="https://qiuagency.com">Qiu Agency</a> de Qiu Capital Group, C.A. · RIF J-50880192-0</span>
   </div>
 </footer>
 <a class="wa" href="${C.wa}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">${ic.wa}</a>
@@ -211,6 +218,7 @@ const marquee = () => {
   const items = CLIENTS.map((c) => `<li>${c}</li>`).join('');
   return `<section class="marquee" aria-label="Clientes"><div class="wrap marquee__head"><p>Trabajos ejecutados para los principales actores del sector energético</p></div><div class="marquee__track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></section>`;
 };
+const statsBand = (items) => `<section class="stats" aria-label="Cifras"><div class="wrap stats__grid">${items.map(([n, pre, suf, txt, shown]) => `<div><strong data-count="${n}"${pre ? ` data-prefix="${pre}"` : ''}${suf ? ` data-suffix="${suf}"` : ''}>${shown}</strong><span>${txt}</span></div>`).join('')}</div></section>`;
 const clientsBand = () => `<section class="clients" aria-label="Clientes"><div class="wrap"><p>Trabajos ejecutados para los principales actores del sector energético</p><ul>${CLIENTS.map((c) => `<li>${c}</li>`).join('')}</ul></div></section>`;
 
 const catalogBlock = (h = 'Consulte nuestro catálogo de productos 2026') => `<div class="catalog">
@@ -367,13 +375,13 @@ ${cta({ title: 'Una respuesta técnica comienza aquí' })}`,
     </div>
   </div>
 </section>
-<section class="section section--tight">
-  <div class="wrap mv">
+<section class="section">
+  <div class="wrap mv mv--dark">
     <article><h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2rem)">Misión</h2><p>Proveer soluciones inmediatas y definitivas ante emergencias en la infraestructura de hidrocarburos, garantizando la continuidad operativa y la integridad de la infraestructura energética mediante servicios de alta precisión y de un equipo élite altamente capacitado, optimizando el rendimiento de los activos y minimizando los tiempos de inactividad crítica. Nuestra misión es garantizar el control de crisis y la continuidad operativa, priorizando siempre la seguridad técnica y la eficiencia bajo presión.</p></article>
     <article><h2 class="h3" style="font-size:clamp(1.5rem,2.2vw,2rem)">Visión</h2><p>Consolidarnos como el aliado más confiable en mantenimiento de infraestructura crítica, garantizando la máxima disponibilidad operativa mediante soluciones técnicas de alta precisión. Buscamos transformar la gestión de activos en los sectores de petróleo y gas a través de la excelencia en la ejecución.</p></article>
   </div>
 </section>
-${statement('Por más de una década forjando el futuro energético de Venezuela.', 'SSG Roher, C.A.')}
+${statement('Por más de una década forjando el futuro energético de Venezuela.', 'SSG Roher, C.A.', false, 'hero')}
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Los valores que nos definen</h2><p class="lead">Seis principios que guían cada intervención, desde la planificación hasta la entrega en campo.</p></div>
@@ -391,6 +399,17 @@ ${statement('Por más de una década forjando el futuro energético de Venezuela
 </section>
 <section class="section section--white">
   <div class="wrap">
+    <div class="section-head"><h2 class="h2">Dónde operamos</h2><p class="lead">Desde el estado Anzoátegui atendemos operaciones en campo según los requerimientos de cada cliente.</p></div>
+    <div class="places">
+      <article class="place"><span class="place__ic">${ic.pin}</span><h3 class="h3">Dirección fiscal</h3><p>${C.fiscal}</p></article>
+      <article class="place"><span class="place__ic">${ic.pin}</span><h3 class="h3">Oficina Lechería</h3><p>${C.lecheria}</p></article>
+      <article class="place"><span class="place__ic">${ic.pin}</span><h3 class="h3">Patio operacional</h3><p>${C.patio}</p></article>
+    </div>
+  </div>
+</section>
+${marquee()}
+<section class="section">
+  <div class="wrap">
     <div class="section-head"><h2 class="h2">Políticas corporativas</h2><p class="lead">Las políticas que rigen nuestra conducta, nuestra gestión de seguridad, salud, ambiente y calidad, y nuestro compromiso con las personas y las comunidades.</p></div>
     <nav class="policy-links" aria-label="Políticas">
       <a href="/politica-hse-calidad/">Política HSE y Calidad ${ic.arrow}</a>
@@ -404,41 +423,46 @@ ${cta()}`,
   });
 
   /* SERVICIOS */
-  const lob = (id, image, alt, title, intro, items) => `<article class="lob" id="${id}">
-    <div class="lob__media reveal">${img(image, alt, { sizes: '(max-width: 860px) 100vw, 50vw' })}</div>
-    <div><h2 class="h2">${title}</h2><p class="lead">${intro}</p>${items.length ? `<ul class="lob__items">${items.map(([a, b]) => `<li><strong>${a}</strong><span>${b}</span></li>`).join('')}</ul>` : ''}</div>
-  </article>`;
+  const lob = (n, id, image, alt, title, intro, items, theme) => `<section class="lob-sec lob-sec--${theme}" id="${id}">
+    <div class="wrap lob">
+      <div class="lob__media"><div class="lob__frame reveal">${img(image, alt, { sizes: '(max-width: 860px) 100vw, 50vw' })}</div><span class="lob__n" aria-hidden="true">0${n}</span></div>
+      <div><h2 class="h2">${title}</h2><p class="lead">${intro}</p>
+        <ul class="lob__items">${items.map(([a, b]) => `<li>${ic.check}<div><strong>${a}</strong><span>${b}</span></div></li>`).join('')}</ul>
+        <a class="btn ${theme === 'navy' ? '' : 'btn--dark'}" href="/contacto/" style="margin-top:32px">Cotizar ${title.toLowerCase()} ${ic.arrow}</a>
+      </div>
+    </div>
+  </section>`;
   P.push({
     url: '/servicios/',
     title: 'Servicios — SSG Roher, C.A.',
     description: 'Gerencia de proyectos, ingeniería y consultoría, servicios de campo y mantenimiento industrial para el sector petrolero y de gas. Solicite su cotización.',
     body: `${pageHero({ crumb: 'Servicios', image: 'cta-band', alt: 'Válvulas e instalaciones de una planta de hidrocarburos', lines: ['Servicios para el ciclo', 'completo de sus activos'], lead: 'Cuatro líneas de negocio integradas para cubrir el ciclo completo de sus activos: desde la ingeniería hasta la ejecución en campo.' })}
-<section class="section section--white">
-  <div class="wrap line-of-business">
-    ${lob('gerencia', 'proyecto-13', 'Personal ejecutando una prueba hidrostática', 'Gerencia de proyectos', 'Dirigimos, planificamos y administramos todas las fases del proyecto, asegurando que cada una cumpla con los estándares de calidad y seguridad requeridos.', [
-      ['Seguimiento de hitos', 'Metodologías de control para cada fase, del arranque al cierre.'],
-      ['Procura coordinada', 'Adquisición de materiales y equipos especializados con disponibilidad oportuna en sitio.'],
-      ['Calidad y seguridad', 'Cada fase verificada contra los estándares exigidos por el cliente.'],
-    ])}
-    ${lob('ingenieria', 'proyecto-21', 'Cuadrilla ejecutando obras civiles industriales', 'Ingeniería y consultoría', 'Diseño y cálculo de proyectos estructurales, gestión y supervisión técnica de obras civiles y montajes mecánicos industriales, e inspección técnica de sistemas.', [
-      ['Diseño y cálculo', 'Proyectos estructurales, memorias de cálculo para fundaciones y cómputos métricos de materiales.'],
-      ['Gestión de proyectos', 'Supervisión técnica de obras civiles y montajes mecánicos industriales.'],
-      ['Inspección técnica', 'Evaluación de sistemas de análisis de procesos y monitoreo.'],
-    ])}
-    ${lob('campo', 'proyecto-15', 'Cuadrilla atendiendo una reparación de fuga en campo', 'Servicios de campo', 'Atención especializada en campo para emergencias y operaciones continuas.', [
-      ['Reparación crítica', 'Atención de fallas y explosiones en poliductos y gasoductos.'],
-      ['Mantenimiento industrial', 'Ejecución de paradas de planta programadas y preventivas.'],
-      ['Ensayos no destructivos', 'Suministro y pruebas de tintes, líquidos penetrantes, phase array y partículas magnéticas.'],
-      ['Electricidad', 'Tendidos de alta y baja tensión, transformadores, interruptores, variadores de frecuencia y power house.'],
-    ])}
-    ${lob('mantenimiento', 'proyecto-17', 'Mantenimiento de enfriadores', 'Mantenimiento industrial', 'Mantenimiento integral de activos para maximizar la disponibilidad operativa.', [
-      ['Equipos rotativos', 'Turbinas, motores eléctricos, bombas centrífugas y reciprocantes, compresores.'],
-      ['Equipos estáticos', 'Tanques, válvulas, actuadores, intercambiadores de calor, torres de procesos, separadores, serpentines.'],
-      ['Instrumentación', 'Calibración de instrumentos, diagnóstico de PLCs, pruebas de lazos, revisión de válvulas y actuadores.'],
-    ])}
-  </div>
-</section>
-${statement('Proyectos críticos ejecutados con éxito para PDVSA Gas, PDVSA Petrolero, Petrolera Sinovensa, Petromiranda y la Refinería Puerto la Cruz.', '<a class="link" href="/proyectos/" style="color:#fff">Ver proyectos ' + ic.arrow + '</a>')}
+<nav class="subnav" aria-label="Líneas de servicio"><div class="wrap">
+  <a href="#gerencia"><span>01</span>Gerencia de proyectos</a><a href="#ingenieria"><span>02</span>Ingeniería y consultoría</a><a href="#campo"><span>03</span>Servicios de campo</a><a href="#mantenimiento"><span>04</span>Mantenimiento industrial</a>
+</div></nav>
+${lob(1, 'gerencia', 'proyecto-13', 'Personal ejecutando una prueba hidrostática', 'Gerencia de proyectos', 'Dirigimos, planificamos y administramos todas las fases del proyecto, asegurando que cada una cumpla con los estándares de calidad y seguridad requeridos.', [
+  ['Seguimiento de hitos', 'Metodologías de control para cada fase, del arranque al cierre.'],
+  ['Procura coordinada', 'Adquisición de materiales y equipos especializados con disponibilidad oportuna en sitio.'],
+  ['Calidad y seguridad', 'Cada fase verificada contra los estándares exigidos por el cliente.'],
+], 'white')}
+${lob(2, 'ingenieria', 'proyecto-21', 'Cuadrilla ejecutando obras civiles industriales', 'Ingeniería y consultoría', 'Diseño y cálculo de proyectos estructurales, gestión y supervisión técnica de obras civiles y montajes mecánicos industriales, e inspección técnica de sistemas.', [
+  ['Diseño y cálculo', 'Proyectos estructurales, memorias de cálculo para fundaciones y cómputos métricos de materiales.'],
+  ['Gestión de proyectos', 'Supervisión técnica de obras civiles y montajes mecánicos industriales.'],
+  ['Inspección técnica', 'Evaluación de sistemas de análisis de procesos y monitoreo.'],
+], 'paper')}
+${lob(3, 'campo', 'proyecto-15', 'Cuadrilla atendiendo una reparación de fuga en campo', 'Servicios de campo', 'Atención especializada en campo para emergencias y operaciones continuas.', [
+  ['Reparación crítica', 'Atención de fallas y explosiones en poliductos y gasoductos.'],
+  ['Mantenimiento industrial', 'Ejecución de paradas de planta programadas y preventivas.'],
+  ['Ensayos no destructivos', 'Suministro y pruebas de tintes, líquidos penetrantes, phase array y partículas magnéticas.'],
+  ['Electricidad', 'Tendidos de alta y baja tensión, transformadores, interruptores, variadores de frecuencia y power house.'],
+], 'navy')}
+${lob(4, 'mantenimiento', 'proyecto-17', 'Mantenimiento de enfriadores', 'Mantenimiento industrial', 'Mantenimiento integral de activos para maximizar la disponibilidad operativa.', [
+  ['Equipos rotativos', 'Turbinas, motores eléctricos, bombas centrífugas y reciprocantes, compresores.'],
+  ['Equipos estáticos', 'Tanques, válvulas, actuadores, intercambiadores de calor, torres de procesos, separadores, serpentines.'],
+  ['Instrumentación', 'Calibración de instrumentos, diagnóstico de PLCs, pruebas de lazos, revisión de válvulas y actuadores.'],
+], 'white')}
+${marquee()}
+${statement('Proyectos críticos ejecutados con éxito para PDVSA Gas, PDVSA Petrolero, Petrolera Sinovensa, Petromiranda y la Refinería Puerto la Cruz.', '<a class="link" href="/proyectos/" style="color:#fff">Ver proyectos ' + ic.arrow + '</a>', false, 'proyecto-11')}
 ${cta({ image: 'hero' })}`,
   });
 
@@ -452,7 +476,7 @@ ${cta({ image: 'hero' })}`,
 <section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Familias de suministro</h2><p class="lead">Abastecemos las partidas que sostienen el mantenimiento y la construcción de infraestructura crítica, trabajando sobre la especificación técnica que usted defina.</p></div>
-    <div class="grid3">
+    <div class="fam-grid">
       ${[
         ['Tubulares y accesorios', 'Tuberías, conexiones, bridas, pernos y juntas para líneas de producción, poliductos y gasoductos, conforme a la especificación técnica de cada proyecto.'],
         ['Válvulas y actuadores', 'Válvulas y actuadores para líneas de proceso y servicios de instrumentación, con verificación dimensional y documental previa a la entrega.'],
@@ -460,7 +484,7 @@ ${cta({ image: 'hero' })}`,
         ['Materiales eléctricos y de instrumentación', 'Materiales para tendidos de alta y baja tensión, transformadores, interruptores, variadores de frecuencia, instrumentos y sistemas de control.'],
         ['Consumibles para ensayos no destructivos', 'Suministro de tintes, líquidos penetrantes y consumibles para pruebas de phase array y partículas magnéticas.'],
         ['Apoyo logístico y transporte', 'Volquetas, camiones vacuum y equipos de carga mayor y menor para el traslado de materiales y el apoyo de operaciones en campo.'],
-      ].map(([t, d]) => `<article><h3 class="h3">${t}</h3><p>${d}</p></article>`).join('')}
+      ].map(([t, d], i) => `<article class="fam"><span class="fam__ic">${[ic.pipe, ic.valve, ic.gear, ic.bolt, ic.flask, ic.truck][i]}</span><h3 class="h3">${t}</h3><p>${d}</p></article>`).join('')}
     </div>
   </div>
 </section>
@@ -519,12 +543,13 @@ ${cta({ title: 'Envíenos su lista de materiales', lead: 'Indíquenos especifica
     title: 'Proyectos — SSG Roher, C.A.',
     description: 'Trabajos ejecutados para PDVSA Gas, PDVSA Petrolero, Petrolera Sinovensa, Petromiranda y la Refinería Puerto la Cruz. Galería de proyectos de SSG Roher, C.A.',
     body: `${pageHero({ crumb: 'Proyectos', image: 'proyecto-12', alt: 'Reemplazo de tuberías en un gasoducto durante la noche', lines: ['Proyectos ejecutados', 'para la industria energética'], lead: 'Experiencia que respalda nuestro nombre: proyectos críticos ejecutados con éxito para los principales actores de la industria de hidrocarburos en Venezuela.' })}
-${clientsBand()}
-<section class="section section--white">
+${marquee()}
+${statsBand([[9, '', '', 'contratos destacados para PDVSA Gas en el oriente del país', '9'], [5, '+', '', 'clientes líderes de la industria de hidrocarburos', '+5'], [10, '+', '', 'años de trayectoria en el sector energético', '+10'], [24, '', '/7', 'respuesta en campo para mantenimiento crítico', '24/7']])}
+<section class="section">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Trabajos para PDVSA Gas en el oriente del país</h2><p class="lead">Una selección de contratos ejecutados en gasoductos, poliductos, plantas de extracción y estaciones de válvulas.</p></div>
-    <div class="projects">
-      ${PROJ.map(([im, alt, t, y]) => `<article class="project"><div class="project__img">${img(im, alt, { sizes: '(max-width: 600px) 100vw, 300px' })}</div><h3>${t}</h3><p class="project__client">PDVSA Gas, S.A.${y ? `<small>${y}</small>` : ''}</p></article>`).join('')}
+    <div class="pcards">
+      ${PROJ.map(([im, alt, t, y], i) => `<article class="pcard"><div class="pcard__img">${img(im, alt, { sizes: '(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw' })}<span class="pcard__n">${String(i + 1).padStart(2, '0')}</span></div><div class="pcard__body"><p class="pcard__client">PDVSA Gas, S.A.${y ? ` · ${y}` : ''}</p><h3>${t}</h3></div></article>`).join('')}
     </div>
   </div>
 </section>
