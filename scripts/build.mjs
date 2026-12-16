@@ -57,6 +57,9 @@ const ic = {
   bolt: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
   flask: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3M7 15h10"/></svg>',
   truck: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h13v10H1zM14 10h4l3 3v3h-7"/><circle cx="5" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  drop: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
   wa: `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${siWhatsapp.path}"/></svg>`,
 };
 
@@ -303,6 +306,17 @@ ${marquee()}
     </div>
   </div>
 </section>
+<section class="section section--navy risks-sec">
+  <div class="wrap">
+    <div class="section-head section-head--center"><h2 class="h2">Riesgos que evitamos en su operación</h2><p class="lead">Cada hora de parada cuesta producción. Atacamos el problema antes de que detenga sus activos.</p></div>
+    <div class="risks">
+      <article class="risk"><span class="risk__ic">${ic.clock}</span><h3>Paradas no planificadas</h3><p>Paradas de planta programadas y preventivas para reducir al mínimo los tiempos de inactividad.</p></article>
+      <article class="risk"><span class="risk__ic">${ic.drop}</span><h3>Fugas y fallas en líneas</h3><p>Atención de fallas y explosiones en poliductos y gasoductos, con respuesta 24/7 en campo.</p></article>
+      <article class="risk"><span class="risk__ic">${ic.gear}</span><h3>Equipos fuera de servicio</h3><p>Mantenimiento de equipos rotativos, estáticos e instrumentación para sostener la disponibilidad.</p></article>
+      <article class="risk"><span class="risk__ic">${ic.warn}</span><h3>Riesgos HSE en campo</h3><p>Identificación de peligros y análisis de riesgo antes de cada tarea, con permisos de trabajo vigentes.</p></article>
+    </div>
+  </div>
+</section>
 <section class="section section--navy">
   <div class="wrap">
     <div class="section-head"><h2 class="h2">Cuatro líneas de servicio para activos críticos</h2><p class="lead">Cubrimos el ciclo completo de sus activos: desde la ingeniería hasta la ejecución en campo y el suministro de materiales.</p></div>
@@ -329,7 +343,14 @@ ${steps({
 <section class="section">
   <div class="wrap">${catalogBlock('Suministros para su próximo proyecto')}</div>
 </section>
-${statement('La prevención guía cada decisión en campo. Ninguna tarea es tan urgente ni tan importante como para realizarla de forma insegura.', 'Política Integrada de Seguridad, Salud, Ambiente y Calidad', false, 'about')}
+<section class="seq" data-seq aria-label="Principios de SSG Roher">
+  <div class="seq__stage">
+    <p class="seq__line">Su operación no puede detenerse.</p>
+    <p class="seq__line">Ninguna tarea es tan urgente como para hacerla de forma insegura.</p>
+    <p class="seq__line">Más de una década forjando el futuro energético de Venezuela.</p>
+    <div class="seq__bar" aria-hidden="true"><span></span></div>
+  </div>
+</section>
 <section class="section section--white">
   <div class="wrap hse">
     <div class="hse__img reveal">${img('about', 'Cuadrilla instalando tubería en campo', { sizes: '(max-width: 860px) 100vw, 50vw' })}</div>

@@ -66,6 +66,28 @@
     }
   }
 
+  /* Statement sequence: one line at a time while the section is pinned */
+  document.querySelectorAll('[data-seq]').forEach((sec) => {
+    if (reduce) return;
+    sec.classList.add('is-live');
+    const lines = [...sec.querySelectorAll('.seq__line')];
+    const bar = sec.querySelector('.seq__bar span');
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / total));
+      const i = Math.min(lines.length - 1, Math.floor(p * lines.length));
+      lines.forEach((l, k) => l.classList.toggle('is-on', k === i));
+      if (bar) bar.style.transform = `scaleX(${Math.max(0.04, p)})`;
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  });
+
   /* Mobile menu */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');
