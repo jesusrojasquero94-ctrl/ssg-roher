@@ -10,7 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = process.env.ASSETS_SRC || path.join(ROOT, 'assets-src');
 const OUT = path.join(ROOT, 'docs');
 const SITE = 'https://roher.qiuagency.com';
-const WIDTHS = [640, 1024, 1600, 2200];
+const WIDTHS = [320, 480, 800, 1200, 1600, 2200];
 
 /* ---------------- images ---------------- */
 const imgMeta = {};
@@ -26,19 +26,19 @@ async function processImages() {
     const uniq = [...new Set(widths)].sort((a, b) => a - b);
     for (const w of uniq) {
       await sharp(path.join(SRC, f)).resize({ width: w, withoutEnlargement: true })
-        .webp({ quality: name.includes('logo') ? 90 : 82, effort: 5 })
+        .webp({ quality: name.includes('logo') ? 88 : 74, effort: 5 })
         .toFile(path.join(OUT, `assets/img/${name}-${w}.webp`));
     }
     imgMeta[name] = { width, height, widths: uniq };
   }
 }
 
-function img(name, alt, { sizes = '100vw', eager = false, cls = '' } = {}) {
+function img(name, alt, { sizes = '100vw', eager = false, priority = false, cls = '' } = {}) {
   const m = imgMeta[name];
   if (!m) throw new Error(`Missing image ${name}`);
   const srcset = m.widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(', ');
-  const fallback = m.widths.find((w) => w >= 1024) || m.widths[m.widths.length - 1];
-  return `<img src="/assets/img/${name}-${fallback}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  const fallback = m.widths.find((w) => w >= 1200) || m.widths[m.widths.length - 1];
+  return `<img src="/assets/img/${name}-${fallback}.webp" srcset="${srcset}" sizes="${sizes}" width="${m.width}" height="${m.height}" alt="${esc(alt)}"${cls ? ` class="${cls}"` : ''} ${priority ? 'fetchpriority="high"' : eager ? 'loading="eager"' : 'loading="lazy"'} decoding="async">`;
 }
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -101,7 +101,7 @@ function layout({ url, title, description, body, ogImage = 'og-image' }) {
   const ld = {
     '@context': 'https://schema.org', '@type': 'Organization', name: C.name, legalName: C.legal,
     url: SITE, logo: `${SITE}/assets/img/roher-logo-transparent-${imgMeta['roher-logo-transparent'].widths.at(-1)}.webp`,
-    email: C.email, telephone: C.phone1,
+    email: [C.email, C.email2], telephone: [C.phone1, C.phone2],
     address: { '@type': 'PostalAddress', streetAddress: 'Av. José Antonio Anzoátegui, CC Anaco Center', addressLocality: 'Anaco', addressRegion: 'Anzoátegui', addressCountry: 'VE' },
     areaServed: 'VE',
   };
@@ -127,6 +127,7 @@ function layout({ url, title, description, body, ogImage = 'og-image' }) {
 <link rel="stylesheet" href="/assets/styles.css?v=${BUILD}">
 <script>document.documentElement.classList.replace('no-js','js')</script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
+${url !== '/' && !url.endsWith('.html') ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Inicio', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: title.split(' — ')[0], item: canonical }] })}</script>` : ''}
 </head>
 <body${url === '/' ? ' class="is-home"' : ''}>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -179,7 +180,7 @@ ${body}
 /* ---------------- shared blocks ---------------- */
 function pageHero({ image, alt, lines, lead, actions = true, primary = ['/contacto/', 'Solicitar cotización'], crumb = '' }) {
   return `<section class="hero page-hero">
-  <div class="hero__media">${img(image, alt, { eager: true })}</div>
+  <div class="hero__media">${img(image, alt, { priority: true })}</div>
   <div class="hazard" aria-hidden="true"></div>
   <div class="wrap hero__inner">
     ${crumb ? `<nav class="crumbs" aria-label="Ruta" data-rise style="--d:0"><a href="/">Inicio</a><span aria-hidden="true">/</span><span aria-current="page">${crumb}</span></nav>` : ''}
@@ -219,7 +220,7 @@ const statement = (text, by = '', paper = false, photo = '') => `<section class=
 
 const marquee = () => {
   const items = CLIENTS.map((c) => `<li>${c}</li>`).join('');
-  return `<section class="marquee" aria-label="Clientes"><div class="wrap marquee__head"><p>Trabajos ejecutados para los principales actores del sector energético</p></div><div class="marquee__track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></section>`;
+  return `<section class="marquee" aria-label="Clientes"><div class="wrap marquee__head"><p>Trabajos ejecutados para los principales actores del sector energético</p><button class="marquee__toggle" type="button" aria-pressed="false">Pausar</button></div><div class="marquee__track"><ul>${items}</ul><ul aria-hidden="true">${items}</ul></div></section>`;
 };
 const statsBand = (items) => `<section class="stats" aria-label="Cifras"><div class="wrap stats__grid">${items.map(([n, pre, suf, txt, shown]) => `<div><strong data-count="${n}"${pre ? ` data-prefix="${pre}"` : ''}${suf ? ` data-suffix="${suf}"` : ''}>${shown}</strong><span>${txt}</span></div>`).join('')}</div></section>`;
 const clientsBand = () => `<section class="clients" aria-label="Clientes"><div class="wrap"><p>Trabajos ejecutados para los principales actores del sector energético</p><ul>${CLIENTS.map((c) => `<li>${c}</li>`).join('')}</ul></div></section>`;
@@ -264,8 +265,8 @@ function pages() {
     body: `
 <section class="hero hero--home">
   <div class="hero__media">
-    ${img('hero', 'Personal técnico trabajando sobre un gasoducto en campo', { eager: true, cls: 'hero__poster' })}
-    <video class="hero__video" muted loop playsinline preload="none" poster="/assets/roher-campo.jpg" aria-hidden="true" data-src="/assets/roher-campo.mp4"></video>
+    ${img('hero', 'Personal técnico trabajando sobre un gasoducto en campo', { priority: true, cls: 'hero__poster' })}
+    <video class="hero__video" muted loop playsinline preload="none" aria-hidden="true" data-src="/assets/roher-campo.mp4"></video>
   </div>
   <button class="hero__pause" type="button" aria-pressed="false" hidden><span class="hero__pause-ic" aria-hidden="true"></span><span class="hero__pause-txt">Pausar video</span></button>
   <div class="wrap hero__inner">
@@ -602,14 +603,15 @@ ${cta()}`,
       <h2 class="h2">Datos de su solicitud</h2>
       <p class="muted" style="margin-top:10px">Los campos marcados con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> son obligatorios. Cuanto más detalle técnico incluya, más precisa será la propuesta.</p>
       <div class="form__grid">
-        <div class="field"><label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label><input id="f-nombre" name="nombre" autocomplete="name" required><span class="err">Indique su nombre.</span></div>
-        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization"></div>
-        <div class="field"><label for="f-correo">Correo <span class="req" aria-hidden="true">*</span></label><input id="f-correo" name="correo" type="email" autocomplete="email" required><span class="err">Indique un correo válido.</span></div>
-        <div class="field"><label for="f-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required><span class="err">Indique un teléfono de contacto.</span></div>
+        <div class="field"><label for="f-nombre">Nombre <span class="req" aria-hidden="true">*</span></label><input id="f-nombre" name="nombre" autocomplete="name" required maxlength="80" aria-describedby="e-nombre"><span class="err" id="e-nombre">Indique su nombre.</span></div>
+        <div class="field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" autocomplete="organization" maxlength="120"></div>
+        <div class="field"><label for="f-correo">Correo <span class="req" aria-hidden="true">*</span></label><input id="f-correo" name="correo" type="email" autocomplete="email" required maxlength="120" aria-describedby="e-correo"><span class="err" id="e-correo">Indique un correo válido.</span></div>
+        <div class="field"><label for="f-telefono">Teléfono <span class="req" aria-hidden="true">*</span></label><input id="f-telefono" name="telefono" type="tel" autocomplete="tel" required maxlength="30" aria-describedby="e-telefono"><span class="err" id="e-telefono">Indique un teléfono de contacto.</span></div>
         <div class="field field--full"><label for="f-servicio">Servicio o producto de interés</label><select id="f-servicio" name="servicio"><option value="">Seleccione una opción</option><option>Gerencia de proyectos</option><option>Ingeniería y consultoría</option><option>Servicios de campo</option><option>Mantenimiento industrial</option><option>Procura y suministro de materiales</option><option>Catálogo de productos 2026</option><option>Otro</option></select></div>
-        <div class="field field--full"><label for="f-mensaje">Descripción del trabajo <span class="req" aria-hidden="true">*</span></label><textarea id="f-mensaje" name="mensaje" required placeholder="Alcance, ubicación, plazos, códigos y cantidades si aplica"></textarea><span class="err">Describa brevemente el trabajo.</span></div>
-        <div class="field field--full"><label class="consent"><input type="checkbox" name="consent" required> <span>Acepto el tratamiento de mis datos según la <a href="/privacidad/">Política de Privacidad</a>. <span class="req" aria-hidden="true">*</span></span></label><span class="err">Debe aceptar la política para enviar su solicitud.</span></div>
+        <div class="field field--full"><label for="f-mensaje">Descripción del trabajo <span class="req" aria-hidden="true">*</span></label><textarea id="f-mensaje" name="mensaje" required maxlength="2000" aria-describedby="e-mensaje" placeholder="Alcance, ubicación, plazos, códigos y cantidades si aplica"></textarea><span class="err" id="e-mensaje">Describa brevemente el trabajo.</span></div>
+        <div class="field field--full"><label class="consent"><input type="checkbox" name="consent" required aria-describedby="e-consent"> <span>Acepto el tratamiento de mis datos según la <a href="/privacidad/">Política de Privacidad</a>. <span class="req" aria-hidden="true">*</span></span></label><span class="err" id="e-consent">Debe aceptar la política para enviar su solicitud.</span></div>
       </div>
+      <div class="hp" aria-hidden="true"><label for="f-web">Sitio web</label><input id="f-web" name="web" tabindex="-1" autocomplete="off"></div>
       <div class="form__actions">
         <button class="btn" type="submit" value="whatsapp">${ic.wa} Enviar por WhatsApp</button>
         <button class="btn btn--line" type="submit" value="correo">${ic.mail} Enviar por correo</button>
@@ -774,9 +776,10 @@ async function main() {
   await clean(OUT);
   await fs.mkdir(path.join(OUT, 'assets/fonts'), { recursive: true });
   await processImages();
-  await fs.copyFile(path.join(ROOT, 'node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2'), path.join(OUT, 'assets/fonts/archivo-wdth.woff2'));
-  await fs.copyFile(path.join(ROOT, 'src/styles.css'), path.join(OUT, 'assets/styles.css'));
-  await fs.copyFile(path.join(ROOT, 'src/main.js'), path.join(OUT, 'assets/main.js'));
+  await fs.copyFile(path.join(ROOT, 'src/archivo-roher.woff2'), path.join(OUT, 'assets/fonts/archivo-wdth.woff2')); // subset: Latin, wdth 75-112, wght 400-850
+  const esbuild = await import('esbuild');
+  await esbuild.build({ entryPoints: [path.join(ROOT, 'src/styles.css')], outfile: path.join(OUT, 'assets/styles.css'), minify: true, logLevel: 'error' });
+  await esbuild.build({ entryPoints: [path.join(ROOT, 'src/main.js')], outfile: path.join(OUT, 'assets/main.js'), minify: true, target: 'es2019', logLevel: 'error' });
   try { await fs.access(path.join(OUT, 'assets/catalogo-ssg-roher-2026.pdf')); } catch { console.warn('WARNING: docs/assets/catalogo-ssg-roher-2026.pdf is missing'); }
   // favicon + og image
   const logo = path.join(SRC, 'roher-logo-transparent.png');

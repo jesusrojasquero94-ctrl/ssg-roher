@@ -4,8 +4,8 @@
 
   /* Hero entrance: once, on load */
   const start = () => requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('ready')));
-  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
-  setTimeout(() => root.classList.add('ready'), 1800);
+  if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start, { once: true });
+  setTimeout(() => root.classList.add('ready'), 1200);
 
   /* Home masthead turns solid after the hero starts scrolling */
   const header = document.querySelector('.is-home .header');
@@ -54,7 +54,8 @@
   if (video) {
     const saveData = navigator.connection && navigator.connection.saveData;
     const btn = document.querySelector('.hero__pause');
-    if (!reduce && !saveData) {
+    const wide = window.matchMedia('(min-width: 761px)').matches;
+    if (!reduce && !saveData && wide) {
       video.src = video.dataset.src;
       video.addEventListener('playing', () => { video.classList.add('is-playing'); btn.hidden = false; }, { once: true });
       video.play().catch(() => {});
@@ -88,17 +89,42 @@
     update();
   });
 
+  /* Clients marquee: pause / play */
+  document.querySelectorAll('.marquee').forEach((m) => {
+    const t = m.querySelector('.marquee__toggle');
+    if (!t) return;
+    if (reduce) { t.hidden = true; return; }
+    t.addEventListener('click', () => {
+      const paused = m.classList.toggle('is-paused');
+      t.setAttribute('aria-pressed', String(paused));
+      t.textContent = paused ? 'Reanudar' : 'Pausar';
+    });
+  });
+
   /* Mobile menu */
   const btn = document.querySelector('.menu-btn');
   const nav = document.getElementById('nav');
   if (btn && nav) {
-    const set = (open) => {
+    const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+    const set = (open, restore = false) => {
       document.body.classList.toggle('menu-open', open);
       btn.setAttribute('aria-expanded', String(open));
       btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+      if (open) nav.querySelector('a')?.focus();
+      else if (restore) btn.focus();
     };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
+    btn.addEventListener('click', () => set(!isOpen()));
+    document.addEventListener('keydown', (e) => {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { set(false, true); return; }
+      if (e.key === 'Tab') {
+        const items = [btn, ...nav.querySelectorAll('a')];
+        const i = items.indexOf(document.activeElement);
+        e.preventDefault();
+        const next = i === -1 ? 0 : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+        items[next].focus();
+      }
+    });
     nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
     window.matchMedia('(min-width: 961px)').addEventListener('change', () => set(false));
   }
@@ -196,6 +222,7 @@
         status.classList.add('is-error');
         return;
       }
+      if (form.elements.web && form.elements.web.value) return; // bot trap
       const text = compose();
       if (via === 'correo') {
         const subject = `Solicitud de cotización — ${form.elements.empresa.value.trim() || form.elements.nombre.value.trim()}`;
